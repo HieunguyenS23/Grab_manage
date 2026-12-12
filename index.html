@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f5132">
+  <title>Bảng quản lý lượt chạy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 5h16v3H4zM4 10.5h10v3H4zM4 16h13v3H4z"/></svg>
+        </span>
+        <div>
+          <div class="brand__name">Bảng quản lý</div>
+          <div class="brand__sub" id="today-label">—</div>
+        </div>
+      </div>
+      <div class="topbar__actions">
+        <button class="btn btn--ghost-light" id="btn-settings" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 13a7.6 7.6 0 0 0 0-2l2-1.6-2-3.4-2.4 1a7 7 0 0 0-1.7-1L15 3.5h-4l-.4 2.5a7 7 0 0 0-1.7 1l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 2l-2 1.6 2 3.4 2.4-1a7 7 0 0 0 1.7 1l.4 2.5h4l.4-2.5a7 7 0 0 0 1.7-1l2.4 1 2-3.4zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>
+          <span>Thiết lập</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary -->
+    <section class="summary" aria-label="Tổng quan hôm nay">
+      <div class="metric">
+        <div class="metric__label">Lượt hôm nay</div>
+        <div class="metric__value" id="m-trips">0</div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">Doanh thu hôm nay</div>
+        <div class="metric__value" id="m-revenue">0</div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">Đang bật</div>
+        <div class="metric__value" id="m-active">0</div>
+      </div>
+      <div class="metric">
+        <div class="metric__label">Tổng lượt đã ghi</div>
+        <div class="metric__value" id="m-total">0</div>
+      </div>
+    </section>
+
+    <!-- Action board -->
+    <section class="panel">
+      <div class="panel__head">
+        <div>
+          <h2 class="panel__title">Bảng hành động</h2>
+          <p class="panel__desc">Nhấn vào ô để bật và ghi lịch sử. Nhấn lần nữa để tắt.</p>
+        </div>
+        <button class="btn btn--danger" id="btn-reset-all" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V2L7 6l5 4V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg>
+          <span>Reset tất cả</span>
+        </button>
+      </div>
+
+      <div class="table-scroll">
+        <table class="board" id="board">
+          <thead id="board-head"></thead>
+          <tbody id="board-body"></tbody>
+          <tfoot id="board-foot"></tfoot>
+        </table>
+      </div>
+    </section>
+
+    <!-- History -->
+    <section class="panel">
+      <div class="panel__head panel__head--wrap">
+        <div>
+          <h2 class="panel__title">Lịch sử chuyến đi</h2>
+          <p class="panel__desc" id="history-count">0 bản ghi</p>
+        </div>
+        <div class="toolbar">
+          <select id="f-person" class="field" aria-label="Lọc theo tên"></select>
+          <select id="f-code" class="field" aria-label="Lọc theo mã"></select>
+          <select id="f-date" class="field" aria-label="Lọc theo ngày"></select>
+          <button class="btn btn--outline" id="btn-sort" type="button" title="Đổi thứ tự">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l-4 4h3v12h2V8h3zM17 20l4-4h-3V4h-2v12h-3z"/></svg>
+            <span id="sort-label">Mới nhất</span>
+          </button>
+          <button class="btn btn--outline" id="btn-export" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6l3.3-3.3 1.4 1.4L12 16.4l-4.7-4.7 1.4-1.4 3.3 3.3V3zM5 19h14v2H5z"/></svg>
+            <span>Xuất CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-scroll table-scroll--history">
+        <table class="history">
+          <thead>
+            <tr>
+              <th class="col-time">Thời gian</th>
+              <th class="col-date">Ngày</th>
+              <th>Tên</th>
+              <th>Mã</th>
+              <th class="num">Giá</th>
+              <th class="col-del" aria-label="Xóa"></th>
+            </tr>
+          </thead>
+          <tbody id="history-body"></tbody>
+        </table>
+        <div class="empty" id="history-empty">Chưa có bản ghi nào. Nhấn vào một ô trong bảng hành động để bắt đầu.</div>
+      </div>
+
+      <div class="panel__foot">
+        <button class="btn btn--text-danger" id="btn-clear-history" type="button">Xóa toàn bộ lịch sử</button>
+      </div>
+    </section>
+    <!-- Statistics -->
+    <section class="panel" id="stats">
+      <div class="panel__head panel__head--wrap">
+        <div>
+          <h2 class="panel__title">Thống kê</h2>
+          <p class="panel__desc" id="stats-desc">Dựa trên lịch sử chuyến đi</p>
+        </div>
+        <div class="toolbar">
+          <select id="s-year" class="field" aria-label="Chọn năm"></select>
+          <select id="s-range" class="field" aria-label="Khoảng thời gian" hidden>
+            <option value="0">Toàn bộ thời gian</option>
+            <option value="7">7 ngày gần nhất</option>
+            <option value="30" selected>30 ngày gần nhất</option>
+            <option value="90">90 ngày gần nhất</option>
+          </select>
+          <select id="s-code" class="field" aria-label="Lọc theo mã"></select>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab is-active" role="tab" data-tab="month" aria-selected="true">Doanh thu theo tháng</button>
+        <button type="button" class="tab" role="tab" data-tab="hour" aria-selected="false">Khung giờ đông khách</button>
+        <button type="button" class="tab" role="tab" data-tab="weekday" aria-selected="false">Ngày trong tuần</button>
+      </div>
+
+      <div class="stats-body">
+        <div class="kpis" id="stats-kpis"></div>
+        <div class="chart" id="stats-chart"></div>
+        <div class="stats-note" id="stats-note"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Settings drawer -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-hidden="true" aria-labelledby="drawer-title">
+    <div class="drawer__head">
+      <h2 id="drawer-title">Thiết lập</h2>
+      <button class="icon-btn" id="btn-close-drawer" type="button" aria-label="Đóng">
+        <svg viewBox="0 0 24 24"><path d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z"/></svg>
+      </button>
+    </div>
+    <div class="drawer__body">
+      <h3 class="drawer__section">Mã &amp; giá</h3>
+      <div id="codes-editor" class="editor"></div>
+      <button class="btn btn--outline btn--block" id="btn-add-code" type="button">+ Thêm mã</button>
+
+      <h3 class="drawer__section">Danh sách tên</h3>
+      <div id="people-editor" class="editor"></div>
+      <button class="btn btn--outline btn--block" id="btn-add-person" type="button">+ Thêm tên</button>
+
+      <h3 class="drawer__section">Dữ liệu</h3>
+      <p class="hint">Dữ liệu được lưu tự động trên trình duyệt của thiết bị này.</p>
+      <button class="btn btn--text-danger" id="btn-factory" type="button">Khôi phục mặc định</button>
+    </div>
+  </aside>
+
+  <input type="file" id="file-image" accept="image/*" hidden>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-action" class="toast__action" hidden>Hoàn tác</button>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
